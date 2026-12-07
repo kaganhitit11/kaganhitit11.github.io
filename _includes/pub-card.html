@@ -1,0 +1,27 @@
+{% include base_path %}
+{% assign seed = post.title | size | modulo: 5 %}
+{% assign main_url = post.paperurl | default: post.projecturl %}
+<article class="okh-pub{% if include.compact %} okh-pub--compact{% endif %}">
+  <a class="okh-pub__thumb" href="{{ main_url }}" tabindex="-1" aria-hidden="true">
+    {% if post.thumbnail %}
+      <img src="{{ base_path }}{{ post.thumbnail }}" alt="" loading="lazy">
+    {% else %}
+      <span class="okh-plate okh-plate--{{ seed }}"><span>{{ post.venue_short | default: "Paper" }}</span></span>
+    {% endif %}
+  </a>
+  <div class="okh-pub__body">
+    <p class="okh-pub__meta">
+      <span class="okh-tag">{{ post.venue_short | default: post.venue }}</span>
+      <span class="okh-pub__year">{{ post.date | date: "%Y" }}</span>
+    </p>
+    <h3 class="okh-pub__title"><a href="{{ main_url }}">{{ post.title }}</a></h3>
+    <p class="okh-pub__authors">{{ post.authors | replace: "Oğuz Kağan Hitit", "<span class='okh-me'>Oğuz Kağan Hitit</span>" }}</p>
+    <p class="okh-pub__venue">{{ post.venue }}</p>
+    {% if post.tldr and include.tldr %}<p class="okh-pub__tldr">{{ post.tldr }}</p>{% endif %}
+    <p class="okh-pub__links">
+      {% if post.paperurl %}<a class="okh-chip" href="{{ post.paperurl }}">Paper</a>{% endif %}
+      {% if post.projecturl %}<a class="okh-chip" href="{{ post.projecturl }}">Project page</a>{% endif %}
+      {% if post.codeurl %}<a class="okh-chip" href="{{ post.codeurl }}">Code</a>{% endif %}
+    </p>
+  </div>
+</article>

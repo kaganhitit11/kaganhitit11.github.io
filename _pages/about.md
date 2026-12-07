@@ -1,6 +1,7 @@
 ---
 permalink: /
-title: "About Me"
+title: "About"
+layout: home
 author_profile: true
 redirect_from: 
   - /about/
@@ -14,5 +15,3 @@ Previously, I worked with [Prof. Zeynep Akata](https://www.eml-munich.de/people/
 Earlier in my academic career, I worked with [Prof. Vivek Goyal](https://www.vivekgoyal.org/) at Boston University, developing probabilistic methods for improving resolution and mitigating noise in particle-beam microscopy.
 
 Beyond research, I am a co-founder of [Leagle](https://leagleapp.com/en), a legal technology startup developing specialized LLM-powered agents and software for automating legal workflows.
-
----

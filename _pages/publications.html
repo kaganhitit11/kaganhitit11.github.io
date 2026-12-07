@@ -5,32 +5,21 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
 {% include base_path %}
 
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
+{% if site.author.googlescholar %}
+  <p class="okh-intro">Preprints and papers, newest first. The full list is also on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.</p>
 {% endif %}
 
-
-
+{% assign pubs = site.publications | sort: "date" | reverse %}
+{% assign current_year = "" %}
+<div class="okh-pubs okh-pubs--list">
+{% for post in pubs %}
+  {% assign y = post.date | date: "%Y" %}
+  {% if y != current_year %}
+    <h2 class="okh-year">{{ y }}</h2>
+    {% assign current_year = y %}
+  {% endif %}
+  {% include pub-card.html tldr=true %}
+{% endfor %}
+</div>

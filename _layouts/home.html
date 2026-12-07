@@ -1,0 +1,80 @@
+---
+layout: default
+---
+
+{% include base_path %}
+{% assign author = site.author %}
+{% assign pubs = site.publications | sort: "date" | reverse %}
+
+<main id="main" class="okh-home" role="main">
+
+  <section class="okh-hero">
+    <canvas class="okh-hero__field" id="okh-field" aria-hidden="true"></canvas>
+    <div class="okh-wrap okh-hero__inner">
+      <div class="okh-hero__text">
+        <p class="okh-eyebrow">Electrical &amp; Computer Engineering · UCLA</p>
+        <h1 class="okh-hero__name">Oğuz Kağan Hitit</h1>
+        <p class="okh-hero__lede">I build deep learning methods for <em>computational imaging</em> and <em>generative image models</em>.</p>
+        <ul class="okh-links">
+          {% if author.email %}<li><a href="mailto:{{ author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i>Email</a></li>{% endif %}
+          {% if author.googlescholar %}<li><a href="{{ author.googlescholar }}"><i class="ai ai-google-scholar" aria-hidden="true"></i>Scholar</a></li>{% endif %}
+          {% if author.github %}<li><a href="https://github.com/{{ author.github }}"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>{% endif %}
+          {% if author.linkedin %}<li><a href="https://www.linkedin.com/in/{{ author.linkedin }}"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>{% endif %}
+          {% if author.twitter %}<li><a href="https://x.com/{{ author.twitter }}"><i class="fab fa-x-twitter" aria-hidden="true"></i>X</a></li>{% endif %}
+          <li><a href="{{ base_path }}/resume/"><i class="fas fa-file-lines" aria-hidden="true"></i>CV</a></li>
+        </ul>
+      </div>
+      <figure class="okh-hero__portrait">
+        <img src="{{ base_path }}/images/{{ author.avatar }}" alt="Portrait of {{ author.name }}" fetchpriority="high">
+      </figure>
+    </div>
+    <p class="okh-wrap okh-hero__caption" aria-hidden="true">Two-source interference · move the cursor to add a third source</p>
+  </section>
+
+  <section class="okh-section okh-wrap">
+    <h2 class="okh-label">About</h2>
+    <div class="okh-section__body okh-prose">
+      {{ content }}
+    </div>
+  </section>
+
+  <section class="okh-section okh-wrap">
+    <h2 class="okh-label">News</h2>
+    <ol class="okh-section__body okh-news">
+      {% for item in site.data.home.news %}
+      <li><time>{{ item.date }}</time><span>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' }}</span></li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="okh-section okh-wrap">
+    <h2 class="okh-label">Selected work</h2>
+    <div class="okh-section__body">
+      <div class="okh-pubs">
+        {% for post in pubs %}{% if post.selected %}
+          {% include pub-card.html tldr=true %}
+        {% endif %}{% endfor %}
+      </div>
+      <p class="okh-more"><a href="{{ base_path }}/publications/">All publications <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="okh-section okh-wrap">
+    <h2 class="okh-label">Path</h2>
+    <ol class="okh-section__body okh-path">
+      {% for p in site.data.home.path %}
+      <li>
+        <span class="okh-path__years">{{ p.years }}</span>
+        <div>
+          <p class="okh-path__place">{% if p.url %}<a href="{{ p.url }}">{{ p.place }}</a>{% else %}{{ p.place }}{% endif %}</p>
+          <p class="okh-path__role">{{ p.role }}</p>
+          <p class="okh-path__note">{{ p.note }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+</main>
+
+<script src="{{ base_path }}/assets/js/okh-field.js" defer></script>
