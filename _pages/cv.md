@@ -128,6 +128,8 @@ Skills
 Publications
 ============
 
+- **Oğuz Kağan Hitit**, Hakan Çapuk, İdil Görgülü, Damla Görgülü, Erkut Erdem, and Aykut Erdem. “[LoRAception: Predicting and Composing LoRAs for Content-Preserving Style Transfer](https://arxiv.org/abs/2612.04654).” *arXiv preprint arXiv:2612.04654*, 2026. [[Project page](https://cyberiada.github.io/LoRAception/)]
+- Hakan Çapuk, Andrew Bond, **Oğuz Kağan Hitit**, Gizem Çeliker, Erkut Erdem, and Aykut Erdem. “[AcouSplat: Feed-Forward Acoustic Gaussian Fields for Novel-View Binaural Synthesis](https://arxiv.org/abs/2612.03694).” *arXiv preprint arXiv:2612.03694*, 2026. [[Project page](https://cyberiada.github.io/AcouSplat/)]
 - **Oğuz Kağan Hitit**, Leander Girrbach, and Zeynep Akata. “[A Systematic Study of In-the-Wild Model Merging for Large Language Models](https://openreview.net/forum?id=6zSIyrqS7J).” *Transactions on Machine Learning Research*, 2026.
 - Akshay Agarwal, Leila Kasaei, Xinglin He, Ruangrawee Kitichotkul, **Oğuz Kağan Hitit**, J. Albert Schultz, Leonard C. Feldman, and Vivek Goyal. “[Ion Count-Aided Microscopy for Quantitative, Shot Noise-Mitigated Secondary Electron Imaging](https://doi.org/10.1093/mam/ozae044.987).” *Microscopy and Microanalysis*, 2024.
 - Akshay Agarwal, Leila Kasaei, Xinglin He, Ruangrawee Kitichotkul, **Oğuz Kağan Hitit**, Minxu Peng, J. Albert Schultz, Leonard C. Feldman, and Vivek Goyal. “[Shot Noise-Mitigated Secondary Electron Imaging with Ion Count-Aided Microscopy](https://doi.org/10.1073/pnas.2401246121).” *Proceedings of the National Academy of Sciences*, 2024.
